@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESSA reader, Arabic and English</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%231c6b58'/><text x='16' y='21' font-size='20' text-anchor='middle' fill='white' font-family='Arial'>ق</text></svg>">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>ESSA reader</h1>
+  <nav aria-label="Pages">
+    <button data-view="read" aria-current="page">Read</button>
+    <button data-view="teach">Teach the model <span id="count" hidden></span></button>
+  </nav>
+</header>
+
+<main id="read">
+  <section class="desk">
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="image/*,.pdf" multiple>
+      <strong>Drop a picture or PDF here</strong>
+      <span>Arabic or English. You can choose several files, or paste a picture with Ctrl+V.</span>
+    </label>
+    <div class="samples" id="samples">
+      <span>No picture handy? Try one of these.</span>
+      <div></div>
+    </div>
+    <figure id="photo" hidden>
+      <div class="pager" id="pager" hidden>
+        <button id="before">Previous</button>
+        <label>Page <input id="page" type="text" inputmode="numeric" value="1"> of <span id="pages"></span></label>
+        <button id="after">Next</button>
+      </div>
+      <div class="stage"><img alt="Your picture"><svg aria-hidden="true"></svg></div>
+      <button class="quiet" id="another">Open another file</button>
+    </figure>
+  </section>
+
+  <section class="copybook" aria-live="polite">
+    <div id="blank">
+      <p class="hand" dir="rtl" lang="ar">يظهر النص هنا</p>
+      <p>The text appears here, line by line, under the part of the page it came from. Tables and charts come out as tables you can open in Excel.</p>
+    </div>
+    <div id="result" hidden>
+      <div class="tools">
+        <p id="hint"></p>
+        <div><button id="copy">Copy text</button> <button id="save">Save as file</button></div>
+      </div>
+      <p id="reading" hidden><progress max="1" value="0" aria-label="Pages read"></progress> <span></span> <button class="quiet" id="halt">Stop</button></p>
+      <ol id="lines"></ol>
+    </div>
+  </section>
+</main>
+
+<main id="teach" hidden>
+  <section class="add">
+    <h2>Add new data</h2>
+    <label class="drop small" id="dropmany">
+      <input type="file" id="many" accept="image/*,.zip" multiple>
+      <strong>Drop pictures, a folder or a zip here</strong>
+      <span>One line, word or character in each picture, Arabic or English</span>
+    </label>
+    <form id="bring">
+      <label for="source">Or paste a Kaggle or Hugging Face link, or the location of a folder on this PC</label>
+      <div><input id="source" type="text" autocomplete="off" spellcheck="false"><button type="submit">Add</button></div>
+    </form>
+    <details>
+      <summary>How to say what each picture shows</summary>
+      <p>Loose pictures: drop them, and the model fills in what it reads. You only fix the mistakes.</p>
+      <p>Many pictures: put each one in a folder named after its text, such as <bdi>مرحبا/1.png</bdi> or <bdi>hello/1.png</bdi>, then drop the main folder.
+        A labels.csv file with two columns, file and text, also works.</p>
+    </details>
+    <p id="check" hidden>Check that the text is exactly what each picture says, then save. <button class="quiet" id="all">Save all</button></p>
+    <ul id="queue"></ul>
+  </section>
+
+  <section class="train">
+    <h2>Teach</h2>
+    <p id="ready"></p>
+    <button class="main" id="go">Teach the model</button>
+    <div id="progress" hidden>
+      <p><span id="stage"></span> <span id="left"></span></p>
+      <progress max="1" value="0" aria-label="Progress"></progress>
+      <button class="quiet" id="stop">Stop</button>
+    </div>
+    <div id="outcome" hidden></div>
+    <h3>Your data</h3>
+    <ul id="saved"></ul>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
