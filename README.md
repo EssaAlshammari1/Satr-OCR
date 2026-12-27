@@ -8,7 +8,9 @@ The text is read by a small convolutional neural network (CNN) trained from scra
   <img src="docs/screenshot.png" width="760" alt="An Arabic report on the left. On the right, the text, table and bar chart values read from it.">
 </p>
 
-**بالعربية:** برنامج يقرأ النص العربي والإنجليزي من الصور وملفات PDF، سواء كان مطبوعًا أو مكتوبًا بخط اليد، ويستخرج الجداول وقيم الرسوم البيانية. يعمل على جهازك، ويمكنك تصحيح أخطائه وتعليمه بيانات جديدة.
+**بالعربية:** برنامج يقرأ النص العربي والإنجليزي من الصور وملفات PDF، سواء كان مطبوعًا أو مكتوبًا بخط اليد، ويستخرج الجداول وقيم الرسوم البيانية. يعمل على جهازك، ويمكنك تصحيح أخطائه وتعليمه بيانات جديدة. الاستخدام مسموح للتجربة فقط، ولا يسمح باستخدامه في الشركات أو في عمل فعلي.
+
+> **For testing only.** Company use and real work are not allowed. See the [licence](#licence).
 
 ## What it reads
 
@@ -116,4 +118,10 @@ The datasets are not part of this repository. The code downloads them from their
 | [Arabic Document Atlas](https://huggingface.co/datasets/Bayanat-Labs/arabic-document-atlas) by Bayanat Labs, annotations under CC BY 4.0, scans from [Arabic Collections Online](https://aco.dlib.nyu.edu/) | Old printed Arabic books |
 | [Google Fonts](https://github.com/google/fonts) and [FrequencyWords](https://github.com/hermitdave/FrequencyWords) | Drawing printed lines for training |
 
-**IAM, KHATT and Muharaf are for research and other non-commercial use.** The included model learned from them, so check their terms before using it in a commercial product.
+**IAM, KHATT and Muharaf are for research and other non-commercial use.** The included model learned from them.
+
+## Licence
+
+**This project is for testing only.** You may download it and run it to see how it works. You may not use it in or for a company, use it for real work, sell it, share copies of it, or put it in another product. The full terms are in [LICENSE](LICENSE). For anything else, ask for permission first.
+
+The datasets and other people's material keep their own terms.
