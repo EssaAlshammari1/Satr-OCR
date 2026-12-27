@@ -1,5 +1,5 @@
 @echo off
-title ESSA reader
+title Satr OCR
 cd /d "%~dp0"
 if not exist "%USERPROFILE%\essa-ocr\venv\Scripts\python.exe" (
   echo Run setup.bat first.
