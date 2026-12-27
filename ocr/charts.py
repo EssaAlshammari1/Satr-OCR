@@ -235,6 +235,9 @@ def _bars(shapes, palette, words, lh):
     # which bars belong to one label
     names_at = [w for w in free if w not in printed.values()]
     if vertical:
+        if scale:  # a number of the scale that touches the axis line is not a name
+            a, b = min(w.box[0] for w in scale[2]), max(w.box[2] for w in scale[2])
+            names_at = [w for w in names_at if w.box[2] < a or w.box[0] > b or (w.value is None and w.y > base + 0.6 * lh)]
         under = [w for w in names_at if w.box[1] > base - 0.5 * lh]
         first = min((w.y for w in under), default=0)
         labels = [w for w in under if abs(w.y - first) < 0.7 * lh]
