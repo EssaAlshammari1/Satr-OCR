@@ -5,7 +5,7 @@ Satr OCR reads Arabic and English. Its name is the Arabic word for "line", becau
 The text is read by a small convolutional neural network (CNN) trained from scratch, without pretrained weights. The trained model is included, and it all runs on your own computer through a local website.
 
 <p align="center">
-  <img src="docs/screenshot.png" width="760" alt="An Arabic report on the left. On the right, the text, table and bar chart values read from it.">
+  <img src="docs/satr-ocr.png" width="760" alt="An Arabic report on the left. On the right, the text, table and bar chart values read from it.">
 </p>
 
 **بالعربية:** سطر برنامج يقرأ النص العربي والإنجليزي من الصور وملفات PDF، سواء كان مطبوعًا أو مكتوبًا بخط اليد، ويستخرج الجداول وقيم الرسوم البيانية. يعمل على جهازك، ويمكنك تصحيح أخطائه وتعليمه بيانات جديدة. الاستخدام مسموح للتجربة فقط، ولا يسمح باستخدامه في الشركات أو في عمل فعلي.
