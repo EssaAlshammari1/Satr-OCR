@@ -1,6 +1,6 @@
-# ESSA reader
+# ESSA OCR Model
 
-ESSA reader is an OCR program for Arabic and English. Give it a picture or a PDF, and it gives you back the text, tables and chart values. It reads printed text and handwriting.
+ESSA OCR Model is an OCR program for Arabic and English. Give it a picture or a PDF, and it gives you back the text, tables and chart values. It reads printed text and handwriting.
 
 The text is read by a small convolutional neural network (CNN) trained from scratch, without pretrained weights. The trained model is included, and it all runs on your own computer through a local website.
 
